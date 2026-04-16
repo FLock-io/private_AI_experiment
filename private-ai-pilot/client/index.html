@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Private AI Pilot</title>
+    <meta name="theme-color" content="#12344a" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css?v=5" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Software-Only Pilot</p>
+          <h1>Private AI</h1>
+          <p class="header-copy">Local-first model management, chat, and document workflow simulation.</p>
+        </div>
+        <div class="header-status">
+          <div class="system-pill" id="systemStatus">
+            <span class="status-dot"></span>
+            <span class="status-text">Checking runtime</span>
+          </div>
+          <button class="ghost-btn" id="refreshBtn" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="Primary">
+        <button class="tab is-active" data-tab="models" type="button">Models</button>
+        <button class="tab" data-tab="chat" id="chatTabBtn" type="button" disabled>Chat</button>
+        <button class="tab" data-tab="documents" type="button">Documents</button>
+      </nav>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <section class="panel current-model-panel">
+            <div class="panel-header">
+              <h2>Current Runtime</h2>
+              <span class="badge badge-accent" id="modeBadge">Simulated</span>
+            </div>
+            <div id="currentModelEmpty" class="empty-card">
+              <p>No model loaded yet.</p>
+              <p>Download and load a model to unlock chat.</p>
+            </div>
+            <div id="currentModelCard" class="runtime-card hidden">
+              <div>
+                <p class="runtime-name" id="loadedModelName"></p>
+                <p class="runtime-meta" id="loadedModelMeta"></p>
+              </div>
+              <div class="runtime-actions">
+                <button class="secondary-btn" id="unloadBtn" type="button">Unload</button>
+                <button class="primary-btn" id="openChatBtn" type="button">Open Chat</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel metrics-panel">
+            <div class="panel-header">
+              <h2>System Snapshot</h2>
+            </div>
+            <dl class="metrics-grid">
+              <div>
+                <dt>CPU</dt>
+                <dd id="metricCpu">-</dd>
+              </div>
+              <div>
+                <dt>Memory</dt>
+                <dd id="metricMemory">-</dd>
+              </div>
+              <div>
+                <dt>Temperature</dt>
+                <dd id="metricTemp">-</dd>
+              </div>
+              <div>
+                <dt>Uptime</dt>
+                <dd id="metricUptime">-</dd>
+              </div>
+            </dl>
+          </section>
+        </aside>
+
+        <section class="content">
+          <section class="view is-active" id="modelsView">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Model Catalog</p>
+                <h2>Pick a model for the pilot flow</h2>
+              </div>
+              <p class="section-copy">Downloads and load times are simulated, but the control flow is real.</p>
+            </div>
+
+            <div class="tier-group">
+              <div class="tier-header">
+                <h3>Basic</h3>
+                <span class="badge badge-basic">Included</span>
+              </div>
+              <p class="section-copy">Qwen-first small models plus other-family options typically at or below 4B.</p>
+              <div class="family-picker">
+                <label class="picker-label" for="basicFamilySelect">Base family filter</label>
+                <select id="basicFamilySelect">
+                  <option value="all">Show all base families</option>
+                  <option value="qwen">Qwen</option>
+                  <option value="llama">Llama</option>
+                  <option value="mistral">Mistral</option>
+                  <option value="phi">Phi</option>
+                </select>
+              </div>
+              <div class="cards" id="basicModels"></div>
+            </div>
+            <div class="tier-group">
+              <div class="tier-header">
+                <h3>Premium</h3>
+                <span class="badge badge-premium">Upgrade</span>
+              </div>
+              <p class="section-copy">Around-8B options for teams who want stronger responses while staying practical.</p>
+              <div class="family-picker">
+                <label class="picker-label" for="premiumFamilySelect">Premium family filter</label>
+                <select id="premiumFamilySelect">
+                  <option value="all">Show all premium families</option>
+                  <option value="qwen">Qwen</option>
+                  <option value="llama">Llama</option>
+                  <option value="mistral">Mistral</option>
+                </select>
+              </div>
+              <div class="cards" id="premiumModels"></div>
+            </div>
+            <div class="tier-group">
+              <div class="tier-header">
+                <h3>Enterprise</h3>
+                <span class="badge badge-enterprise">Available</span>
+              </div>
+              <p class="section-copy">Enterprise-style catalog with Qwen 3.5 9B and other around-8B family choices.</p>
+              <div class="family-picker">
+                <label class="picker-label" for="enterpriseFamilySelect">Enterprise family filter</label>
+                <select id="enterpriseFamilySelect">
+                  <option value="all">Show all enterprise families</option>
+                  <option value="qwen">Qwen</option>
+                  <option value="llama">Llama</option>
+                  <option value="mistral">Mistral</option>
+                  <option value="phi">Phi</option>
+                </select>
+              </div>
+              <div class="cards" id="enterpriseModels"></div>
+            </div>
+          </section>
+
+          <section class="view" id="chatView">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Local Chat</p>
+                <h2>Talk to the loaded local model</h2>
+              </div>
+              <p class="section-copy" id="chatHeaderMeta">Load a model to begin.</p>
+            </div>
+            <div class="chat-shell">
+              <div class="chat-log" id="chatMessages">
+                <article class="message system">
+                  <p>This pilot routes chat through the loaded local model on this machine.</p>
+                </article>
+              </div>
+              <div class="chat-composer">
+                <textarea
+                  id="messageInput"
+                  rows="3"
+                  placeholder="Ask about privacy, models, or the pilot roadmap..."
+                  disabled
+                ></textarea>
+                <div class="composer-footer">
+                  <span id="composerModel">No model loaded</span>
+                  <button class="primary-btn" id="sendBtn" type="button" disabled>Send</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="documentsView">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Document Workflow</p>
+                <h2>Placeholder RAG experience</h2>
+              </div>
+              <p class="section-copy">Upload files, see indexing complete, and run mock retrieval searches.</p>
+            </div>
+
+            <section class="panel upload-panel">
+              <label class="upload-dropzone" for="fileInput">
+                <input id="fileInput" type="file" multiple hidden />
+                <span class="upload-title">Drop files here or click to browse</span>
+                <span class="upload-subtitle">Supports any file type for the pilot demo</span>
+              </label>
+            </section>
+
+            <section class="panel search-panel">
+              <div class="search-row">
+                <input id="ragSearchInput" type="text" placeholder="Ask about uploaded documents..." />
+                <button class="secondary-btn" id="ragSearchBtn" type="button">Search</button>
+              </div>
+              <div id="ragResults" class="result-list empty-state">Search results will appear here.</div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h2>Uploaded Documents</h2>
+                <span class="badge badge-accent">Mock Indexing</span>
+              </div>
+              <div id="documentList" class="document-list empty-state">No documents uploaded yet.</div>
+            </section>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="toastTemplate">
+      <div class="toast"></div>
+    </template>
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div id="downloadConfirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="downloadConfirmTitle">
+      <div class="modal-backdrop" data-close-download-confirm="true"></div>
+      <div class="modal-panel">
+        <p class="eyebrow">Download Confirmation</p>
+        <h2 id="downloadConfirmTitle">Confirm model download</h2>
+        <p class="section-copy">Please review the target location and package size before starting the download.</p>
+
+        <dl class="confirm-details">
+          <div class="confirm-row">
+            <dt>Model</dt>
+            <dd id="confirmDownloadModelName">-</dd>
+          </div>
+          <div class="confirm-row">
+            <dt>Download location</dt>
+            <dd><code id="confirmDownloadLocation">-</code></dd>
+          </div>
+          <div class="confirm-row">
+            <dt>Download size</dt>
+            <dd id="confirmDownloadSize">-</dd>
+          </div>
+          <div class="confirm-row">
+            <dt>Download source</dt>
+            <dd><code id="confirmDownloadSource">-</code></dd>
+          </div>
+        </dl>
+
+        <div class="modal-actions">
+          <button class="secondary-btn" id="cancelDownloadConfirmBtn" type="button">No</button>
+          <button class="primary-btn" id="confirmDownloadBtn" type="button">Yes</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch((error) => {
+            console.error("Service worker registration failed", error);
+          });
+        });
+      }
+    </script>
+    <script src="/app.js?v=5"></script>
+  </body>
+</html>

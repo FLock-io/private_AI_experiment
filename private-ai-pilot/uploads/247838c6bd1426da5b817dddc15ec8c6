@@ -1,0 +1,49 @@
+# Private AI Software-Only Pilot
+
+This app is a local pilot that simulates the Private AI appliance experience without requiring hardware.
+
+## What it includes
+
+- Model catalog with simulated download, load, unload, and delete flows
+- Local chat UI with simulated model latency and response metrics
+- Document upload plus mock indexing and retrieval placeholders
+- Live system status updates via WebSocket
+- Installable PWA shell for localhost demos
+
+## Project structure
+
+```text
+private-ai-pilot/
+├── client/
+│   ├── app.js
+│   ├── icon.svg
+│   ├── index.html
+│   ├── manifest.json
+│   ├── styles.css
+│   └── sw.js
+├── docs/
+├── models/
+├── server/
+│   ├── index.js
+│   └── package.json
+└── uploads/
+```
+
+## Setup
+
+1. Open a terminal in `private-ai-pilot/server`.
+2. Run `npm install`.
+
+## Run
+
+1. From `private-ai-pilot/server`, run `npm run dev`.
+2. Open [http://localhost:3000](http://localhost:3000).
+3. Download any unlocked model and click `Load`.
+4. Open the `Chat` tab and send a prompt.
+5. Open the `Documents` tab to upload files and try the mock search flow.
+
+## Notes
+
+- The app persists installed models, selected runtime, and uploaded document metadata in `server/state.json`.
+- Uploaded files are stored in `uploads/`.
+- This pilot uses simulated responses. It does not download or execute real LLM weights.

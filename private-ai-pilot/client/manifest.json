@@ -1,0 +1,17 @@
+{
+  "name": "Private AI Pilot",
+  "short_name": "PrivateAI",
+  "description": "Software-only pilot for the Private AI appliance experience.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#edf3f7",
+  "theme_color": "#12344a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

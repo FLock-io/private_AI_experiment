@@ -1,0 +1,19 @@
+{
+  "name": "private-ai-simulated-server",
+  "version": "0.1.0",
+  "description": "Software-only pilot for the Private AI experience",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
