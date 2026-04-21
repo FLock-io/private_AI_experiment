@@ -174,6 +174,7 @@ The Private AI Appliance delivers local AI capabilities without cloud dependency
 - [Premium Architecture](./specs/03_Architecture_Design_Document_PREMIUM_Qwen35.md)
 - [Risk Assessment](./specs/04_Risk_Assessment_Report.md)
 - [Quality Assurance](./specs/05_Quality_Assurance_Strategy.md)
+- [AI NAS Market Need Confirmation (SMB + Consumer Private Cloud)](./specs/11_AI_NAS_Market_Need_Confirmation_Report.md)
 
 ---
 
